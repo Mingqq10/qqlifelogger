@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Life Logger - 温柔时光与身体记录</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-wallpaper: #F2EFE9; /* Background for desktop view */
+            --bg-app: #FFF9E6; /* Internal app background */
+            --text-main: #5D4037;
+            --text-muted: #8D6E63;
+            --text-timer: #795548; 
+            --accent: #D4A373;
+            --font-rounded: 'Quicksand', 'Noto Sans SC', sans-serif;
+            --color-work: hsl(18, 60%, 65%);
+            --color-life: hsl(210, 25%, 75%);
+            --color-heal: hsl(160, 25%, 75%);
+            --color-play: hsl(280, 25%, 75%);
+        }
+
+        * { font-family: var(--font-rounded); -webkit-font-smoothing: antialiased; }
+        
+        body {
+            background-color: var(--bg-wallpaper);
+            margin: 0; padding: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* App Container Locking */
+        #app-container {
+            width: 100%;
+            max-width: 480px; /* Lock to mobile width */
+            background-color: var(--bg-app);
+            background-image: radial-gradient(#d4a37315 1.5px, transparent 0);
+            background-size: 32px 32px;
+            min-height: 100vh;
+            box-shadow: 0 0 50px rgba(0,0,0,0.08);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .timer-font {
+            font-size: clamp(4rem, 18vw, 6.5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--text-timer);
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 2px 12px rgba(121, 85, 72, 0.08);
+        }
+
+        .handbook-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(93, 64, 55, 0.08);
+            border-radius: 2rem;
+            box-shadow: 0 15px 45px -12px rgba(93, 64, 55, 0.1);
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px 16px;
+            max-width: 280px;
+            margin: 1rem auto;
+        }
+        .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; opacity: 0.8; }
+        .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+        .nav-link { position: relative; padding: 10px 0; opacity: 0.35; transition: all 0.3s; font-size: 0.9rem; }
+        .nav-link.active { opacity: 1; font-weight: 600; }
+        .nav-link.active::after {
+            content: ''; position: absolute; bottom: 0px; left: 20%; right: 20%; height: 3px;
+            background: var(--accent); opacity: 0.5; border-radius: 4px;
+        }
+
+        .modal-overlay {
+            background: rgba(93, 64, 55, 0.3);
+            backdrop-filter: blur(15px);
+            z-index: 99999;
+            display: flex; align-items: center; justify-content: center; padding: 1rem;
+        }
+
+        .pill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; }
+        .pill-tag {
+            padding: 10px 12px; border-radius: 12px; font-size: 14px; font-weight: 600;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            transition: transform 0.2s; border: 1px solid transparent;
+        }
+        .pill-tag:active { transform: scale(0.95); }
+
+        .healing-btn { transition: all 0.3s; box-shadow: 0 8px 20px -5px rgba(212, 163, 115, 0.3); }
+        .healing-btn:active { transform: scale(0.96); }
+
+        .view-toggle { display: flex; background: rgba(93, 64, 55, 0.05); border-radius: 10px; padding: 3px; gap: 3px; }
+        .view-btn { padding: 5px 12px; font-size: 12px; font-weight: 600; border-radius: 7px; transition: all 0.2s; opacity: 0.5; }
+        .view-btn.active { background: white; opacity: 1; box-shadow: 0 2px 6px rgba(93, 64, 55, 0.05); }
+
+        .chart-container {
+            width: 100%;
+            position: relative;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<link rel="stylesheet" href="/index.css">
+  <script type="module" crossorigin src="./assets/index-CGQSX3PC.js"></script>
+</head>
+<body>
+    <div id="app-container">
+        <div id="root" class="flex flex-col flex-1 px-6 py-8"></div>
+    </div>
+
+</body>
+</html>
